@@ -53,3 +53,26 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+# Analysis outputs
+data_save/
+data_save_RDS/
+plot/
+plots/
+res/
+
+# R data objects
+*.rds
+*.RDS
+*.RData
+*.Rdata
+
+# R session / RStudio files
+.Rhistory
+.Rapp.history
+.RData
+.Rproj.user/
+*.Rproj
+
+# OS / editor clutter
+.DS_Store
+*~
