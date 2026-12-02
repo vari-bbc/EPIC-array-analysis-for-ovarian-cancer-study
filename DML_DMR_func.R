@@ -35,12 +35,12 @@ run_DMP_DMR <- function(se = se,
     ## make a copy of this column to a new column called col1 
     colData(se)$col1 <- colData(se)[[col1]]
     
-    message(paste0("Number of CpGs in the dataset is ", nrow(se))
+    message(paste0("Number of CpGs in the dataset is ", nrow(se)))
     se_ok = (checkLevels(assay(se), colData(se)$col1))
     sum(se_ok)  
     
     data_check_level = se[se_ok,]
-    message(paste0("After filtering, number of CpGs in the dataset is ", nrow(data_check_level))
+    message(paste0("After filtering, number of CpGs in the dataset is ", nrow(data_check_level)))
             
     smry = DML(data_check_level, ~ col1)
     

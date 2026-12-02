@@ -177,44 +177,44 @@ run_DMP_DMR(se = data_OC3,
             ref_col2 = NULL,
             name= "siMAT2ACDDP-siMAT2A")          ## siMAT2a vs. siMAT2a+CDDP is what they are interested. 
 
-# # Step 5. Output -----------------------------------------------------------------
-# ## read in annotation of EPIC v2, hg38:
-# annt_Epic2 <- read_tsv(hg38_annt_loc) |>
-#   dplyr::rename(., Probe_ID = probeID)
-# 
-# ## also read in the annotation by Castelles
-# annt_Castelle <- read_xlsx(sup_table7,
-#                            sheet = "Sheet1",
-#                            skip = 1) |>
-#   dplyr::select(-c("genesUniq", "
-#                    geneNames",
-#                    "transcriptIDs",
-#                    "distToTSS",
-#                    "transcriptTypes",
-#                    "CpGchrm",
-#                    "probeStrand",
-#                    "CpGbeg",
-#                    "CpGend"))
-# 
-# ## combine two annotation files by probe ID
-# annt <- annt_Epic2 |>
-#   left_join(annt_Castelle, by = c("Probe_ID" = "ProbeID"))
-# 
-# # add annotation by probe ID with one DMR results:
-# DMR <- readRDS("data_save_RDS/")
-# 
-# # separating hyper and hypo methylated regions:
-# hyper <-  DMR |>
-#   dplyr::filter(Seg_Est > beta_thresh & Seg_Pval_adj < 0.05) |>
-#   left_join(annt)
-# 
-# hypo <- DMR  |>
-#   dplyr::filter(Seg_Est < -beta_thresh & Seg_Pval_adj < 0.05) |>
-#   left_join(annt)
-# 
-# 
-# ## save these
-# write_tsv(hyper, paste0("data_save/DMR_hyper_beta", beta_thresh, "_padj0.05.tsv"))
-# write_tsv(hypo, paste0("data_save/DMR_hypo_beta", beta_thresh, "_padj0.05.tsv"))
+# Step 5. Output -----------------------------------------------------------------
+## read in annotation of EPIC v2, hg38:
+annt_Epic2 <- read_tsv(hg38_annt_loc) |>
+  dplyr::rename(., Probe_ID = probeID)
+
+## also read in the annotation by Castelles
+annt_Castelle <- read_xlsx(sup_table7,
+                           sheet = "Sheet1",
+                           skip = 1) |>
+  dplyr::select(-c("genesUniq", "
+                   geneNames",
+                   "transcriptIDs",
+                   "distToTSS",
+                   "transcriptTypes",
+                   "CpGchrm",
+                   "probeStrand",
+                   "CpGbeg",
+                   "CpGend"))
+
+## combine two annotation files by probe ID
+annt <- annt_Epic2 |>
+  left_join(annt_Castelle, by = c("Probe_ID" = "ProbeID"))
+
+# add annotation by probe ID with one DMR results:
+DMR <- readRDS("data_save_RDS/")
+
+# separating hyper and hypo methylated regions:
+hyper <-  DMR |>
+  dplyr::filter(Seg_Est > beta_thresh & Seg_Pval_adj < 0.05) |>
+  left_join(annt)
+
+hypo <- DMR  |>
+  dplyr::filter(Seg_Est < -beta_thresh & Seg_Pval_adj < 0.05) |>
+  left_join(annt)
+
+
+## save these
+write_tsv(hyper, paste0("data_save/DMR_hyper_beta", beta_thresh, "_padj0.05.tsv"))
+write_tsv(hypo, paste0("data_save/DMR_hypo_beta", beta_thresh, "_padj0.05.tsv"))
 
 
