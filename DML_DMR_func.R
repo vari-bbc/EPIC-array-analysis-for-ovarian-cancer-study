@@ -35,23 +35,32 @@ run_DMP_DMR <- function(se = se,
     ## make a copy of this column to a new column called col1 
     colData(se)$col1 <- colData(se)[[col1]]
     
+    message(paste0("Number of CpGs in the dataset is ", nrow(se))
     se_ok = (checkLevels(assay(se), colData(se)$col1))
     sum(se_ok)  
-    #sum(se_ok2)  
+    
     data_check_level = se[se_ok,]
+    message(paste0("After filtering, number of CpGs in the dataset is ", nrow(data_check_level))
+            
     smry = DML(data_check_level, ~ col1)
     
-    ## regarding saving results; if it is simple, use below code:
+    ## saving results; 
+    message(paste0("Saving DMLSummary object for  ", name))
     saveRDS(smry, file = paste0("./data_save_RDS/smry_", name, ".rds"))
     
-    test_result = summaryExtractTest(smry) 
-    saveRDS(test_result, file = paste0("./data_save_RDS/test_result_", name, ".rds"))
-    saveRDS(data_check_level, file = paste0("./data_save_RDS/data_check_level_", name, ".rds"))
     
+    test_result = summaryExtractTest(smry) 
+    message(paste0("Saving test_result object for  ", name))
+    saveRDS(test_result, file = paste0("./data_save_RDS/test_result_", name, ".rds"))
+  
+    message(paste0("Also saving summerized experiment for  ", name))
+    saveRDS(data_check_level, file = paste0("./data_save_RDS/data_check_level_", name, ".rds"))
+  
     dmContrasts(smry)
     column_for_DMR <- paste0("col1", col1_interest) 
     
-    merged = DMR(data_check_level, smry, column_for_DMR) #
+    merged = DMR(data_check_level, smry, column_for_DMR) 
+    message(paste0("Saving DMR result object  for ", name))
     saveRDS(merged, file = paste0("./data_save_RDS/merged_", name, "_", col1_interest, "-", ref_col1, ".rds"))
   }
   
@@ -83,12 +92,12 @@ run_DMP_DMR <- function(se = se,
     saveRDS(test_result, file = paste0("./data_save_RDS/test_result_", name, "_covariate.rds"))
     saveRDS(data_check_level, file = paste0("./data_save_RDS/data_check_level_", name, "_covariate.rds"))
     
+    dmContrasts(smry)
+    column_for_DMR <- paste0("col1", col1_interest) 
+    
+    merged = DMR(data_check_level, smry, column_for_DMR) #
+    saveRDS(merged, file = paste0("./data_save_RDS/merged_", name,"_", col1_interest, "-", ref_col1, ".rds"))
+    
   }
-  
-  dmContrasts(smry)
-  column_for_DMR <- paste0("col1", col1_interest) 
-  
-  merged = DMR(data_check_level, smry, column_for_DMR) #
-  saveRDS(merged, file = paste0("./data_save_RDS/merged_", name,"_", col1_interest, "-", ref_col1, ".rds"))
   
 }

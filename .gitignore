@@ -73,6 +73,11 @@ res/
 .Rproj.user/
 *.Rproj
 
+# other files:
+*.e
+*.o
+*.sh
+
 # OS / editor clutter
 .DS_Store
 *~
