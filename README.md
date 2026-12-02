@@ -1,1 +1,1 @@
-# EPIC-array-ananlysis-for-ovarian-cancer-study
+# EPIC-array-analysis-for-ovarian-cancer-study
