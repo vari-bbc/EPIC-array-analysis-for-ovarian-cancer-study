@@ -201,7 +201,7 @@ annt <- annt_Epic2 |>
   left_join(annt_Castelle, by = c("Probe_ID" = "ProbeID"))
 
 # add annotation by probe ID with one DMR results:
-DMR <- readRDS("data_save_RDS/")
+DMR <- readRDS("data_save_RDS/merged_CDDP-Scramble_ScrambleCDDP-Scramble.rds")
 
 # separating hyper and hypo methylated regions:
 hyper <-  DMR |>
