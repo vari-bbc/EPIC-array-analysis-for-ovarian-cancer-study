@@ -1,5 +1,3 @@
-# EPIC-array-analysis-for-ovarian-cancer-study
-
 # EPIC array analysis for an ovarian cancer study
 
 Illumina MethylationEPIC v2 analysis of the OC3 ovarian cancer cell line, testing
