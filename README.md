@@ -39,10 +39,7 @@ Edit the four input paths at the top of `analysis_workflow.R` — they point at 
 storage: `idat_dir`, `sample_sheet`, `hg38_annt_loc` (EPIC v2 hg38 manifest, GENCODE v41),
 and `sup_table7` (supplementary table 7 of Noguera-Castells et al. 2023).
 
-```bash
-sbatch run_R_rmd_from_command.sh     # SLURM
-Rscript --vanilla analysis_workflow.R    # local
-```
+The code can be run in RStudio
 
 The import and QC blocks are commented out once cached: Step 1 writes
 `data_save/data_OC3.rds`, and later steps read it back. Run that block once first.
